@@ -173,8 +173,11 @@ contract Controller_YieldLimitExecHook is LimitExecutionHook {
         uint256 pendingShares;
         if (pendingUnderlying > 0) {
             // totalShares * consumedU / totalU
+            // The consumed share amount must be derived from the consumed
+            // underlying amount, not from the pending underlying amount,
+            // otherwise the consumed and pending share amounts are swapped.
             uint256 consumedShares = (params_.transferInfo.amount *
-                pendingUnderlying) / depositUnderlying;
+                consumedUnderlying) / depositUnderlying;
 
             pendingShares = params_.transferInfo.amount - consumedShares;
 
