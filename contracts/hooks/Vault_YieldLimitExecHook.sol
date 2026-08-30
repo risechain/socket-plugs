@@ -217,7 +217,7 @@ contract Vault_YieldLimitExecHook is LimitExecutionHook {
         totalIdle += withdrawn;
         totalDebt -= withdrawn;
 
-        underlyingAsset__.transfer(vaultOrController, withdrawn);
+        underlyingAsset__.safeTransfer(vaultOrController, withdrawn);
         emit WithdrawFromStrategy(withdrawn);
     }
 
@@ -229,7 +229,7 @@ contract Vault_YieldLimitExecHook is LimitExecutionHook {
         totalIdle += withdrawn;
         totalDebt = 0;
 
-        underlyingAsset__.transfer(vaultOrController, withdrawn);
+        underlyingAsset__.safeTransfer(vaultOrController, withdrawn);
         emit WithdrawFromStrategy(withdrawn);
         return withdrawn;
     }
